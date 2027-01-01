@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-output.schema.json",
+  "title": "Alibaba Keyword Intelligence Research Output",
+  "type": "object",
+  "required": ["meta", "inputs_summary", "keywords", "competitor_intel", "rejected_keywords", "csv_calibration"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["skill_name", "skill_version", "platform", "seed_query", "pipeline_status", "warnings"],
+      "properties": {
+        "skill_name": {"const": "Alibaba.com Keyword Intelligence"},
+        "skill_version": {"type": "string"},
+        "platform": {"const": "alibaba_international"},
+        "market": {"type": ["string", "null"]},
+        "seed_query": {"type": "string"},
+        "generated_at": {"type": ["string", "null"], "format": "date-time"},
+        "pipeline_status": {"enum": ["completed", "partial", "failed"]},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "inputs_summary": {"type": "object", "additionalProperties": true},
+    "keywords": {"type": "array", "items": {"$ref": "keyword.schema.json"}},
+    "competitor_intel": {"type": "array", "items": {"type": "object"}},
+    "rejected_keywords": {"type": "array", "items": {"type": "object"}},
+    "csv_calibration": {
+      "type": "object",
+      "required": ["status", "date_range", "records_matched"],
+      "properties": {
+        "status": {"enum": ["merged", "not_provided", "unreadable", "partial", "no_matches"]},
+        "date_range": {"type": ["string", "null"]},
+        "records_matched": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
