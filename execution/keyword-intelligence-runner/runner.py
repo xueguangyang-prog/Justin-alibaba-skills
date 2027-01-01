@@ -51,17 +51,41 @@ def unique(values):
     return result
 
 def google_autocomplete(seeds,hl,gl,limit):
+    """Recursively expand suggestions; limit is the total query budget."""
     rows,warnings,status=[],[],"completed"
-    for seed in seeds[:limit]:
-        time.sleep(0.35)
-        url="https://suggestqueries.google.com/complete/search?"+urllib.parse.urlencode({"client":"firefox","hl":hl,"gl":gl,"q":seed})
-        try:
-            for rank,term in enumerate(parse_google_suggest(request_json(url,timeout=20)),1):
-                rows.append({"keyword":term,"source_type":"observed_autocomplete","channel":"google_autocomplete",
-                    "query_seed":seed,"locale":f"{hl}-{gl}","rank":rank,"source_url":url,"retrieved_at":utc_now()})
-        except Exception as exc:
-            status="partial" if rows else "failed"; warnings.append("google_autocomplete:"+safe_error(exc))
-    return rows,status,warnings
+    queried=set()
+    queue=unique(seeds)
+    round_stats=[]
+    stagnant_rounds=0
+    max_rounds=4
+    for round_no in range(1,max_rounds+1):
+        batch=[q for q in queue if q.casefold() not in queried][:max(0,limit-len(queried))]
+        if not batch: break
+        queue=[]
+        round_new=[]
+        for seed in batch:
+            queried.add(seed.casefold())
+            time.sleep(0.35)
+            url="https://suggestqueries.google.com/complete/search?"+urllib.parse.urlencode({"client":"firefox","hl":hl,"gl":gl,"q":seed})
+            try:
+                suggestions=parse_google_suggest(request_json(url,timeout=20))
+                for rank,term in enumerate(suggestions,1):
+                    rows.append({"keyword":term,"source_type":"observed_autocomplete","channel":"google_autocomplete",
+                        "query_seed":seed,"locale":f"{hl}-{gl}","rank":rank,"round":round_no,
+                        "source_url":url,"retrieved_at":utc_now()})
+                    if term.casefold() not in queried:
+                        round_new.append(term)
+            except Exception as exc:
+                status="partial" if rows else "failed"
+                warnings.append("google_autocomplete:"+safe_error(exc))
+        next_queue=unique(round_new)
+        round_stats.append({"round":round_no,"queries":len(batch),"new_suggestions":len(next_queue)})
+        previous=max(1,len(batch))
+        if len(next_queue)<previous*0.05: stagnant_rounds+=1
+        else: stagnant_rounds=0
+        queue=next_queue
+        if stagnant_rounds>=2: break
+    return rows,status,warnings,{"queries_executed":len(queried),"rounds":round_stats}
 
 def google_cse(seeds,limit):
     key,cx=os.getenv("GOOGLE_API_KEY","").strip(),os.getenv("GOOGLE_CSE_ID","").strip()
@@ -147,9 +171,12 @@ def run(input_path,output_dir):
     urls=[str(x) for x in task.get("source_urls",[]) if str(x).startswith(("https://","http://"))]
     locale=task.get("locale","en-US"); hl,_,gl=locale.partition("-")
     limit=max(1,min(int(task.get("max_queries",50)),100)); output_dir.mkdir(parents=True,exist_ok=True)
-    auto,auto_s,auto_w=google_autocomplete(seeds,hl or "en",gl or "US",limit)
-    serp,serp_s,serp_w=google_cse(seeds,limit); pages,jina_s,jina_w=jina_reader(urls)
-    actor_items,apify_meta,apify_w=apify_actor(seeds,task.get("apify_actor_input"))
+    auto,auto_s,auto_w,auto_rounds=google_autocomplete(seeds,hl or "en",gl or "US",limit)
+    expanded_terms=unique(seeds+[row["keyword"] for row in auto])
+    serp,serp_s,serp_w=google_cse(expanded_terms,limit)
+    discovered_urls=urls+[row.get("url","") for row in serp if row.get("url")][:20]
+    pages,jina_s,jina_w=jina_reader(discovered_urls)
+    actor_items,apify_meta,apify_w=apify_actor(expanded_terms[:limit],task.get("apify_actor_input"))
     seed_rows=[{"keyword":s,"source_type":"user_input","channel":"user_input","query_seed":s,
         "locale":locale,"rank":None,"source_url":None,"retrieved_at":utc_now()} for s in seeds]
     observations=dedupe_rows(seed_rows+auto); warnings=auto_w+serp_w+jina_w+apify_w
@@ -157,6 +184,7 @@ def run(input_path,output_dir):
         "research_mode":mode,"research_subject":subject,"market":task.get("market"),
         "source_status":{"autocomplete":auto_s,"google_cse":serp_s,"jina":jina_s,"apify":apify_meta.get("status","skipped")},
         "counts":{"seed_keywords":len(seed_rows),"observed_autocomplete":len(auto),"serp_results":len(serp),"jina_pages":len(pages),"apify_items":len(actor_items)},
+        "autocomplete_expansion":auto_rounds,
         "apify":apify_meta,"warnings":warnings,"credential_policy":"Secrets are environment-only; values are never written to artifacts."}
     artifacts={"keyword-observations.json":observations,"google-serp-results.json":serp,"jina-pages.json":pages,
         "apify-items.json":actor_items,"execution-manifest.json":manifest}
