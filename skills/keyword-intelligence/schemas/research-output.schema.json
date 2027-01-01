@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/xueguangyang-prog/Justin-alibaba-skills/main/skills/keyword-intelligence/schemas/research-output.schema.json",
-  "title": "Alibaba.com Keyword Intelligence Research Output V3",
+  "title": "Alibaba.com Keyword Intelligence Research Output V3.1",
   "type": "object",
   "required": [
     "meta",
@@ -32,7 +32,7 @@
           "const": "Alibaba.com Keyword Intelligence"
         },
         "skill_version": {
-          "const": "3.0.0"
+          "const": "3.1.0"
         },
         "platform": {
           "const": "alibaba_international"
