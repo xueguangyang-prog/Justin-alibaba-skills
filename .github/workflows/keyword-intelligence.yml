@@ -1,0 +1,95 @@
+name: Keyword Intelligence Research
+on:
+  workflow_dispatch:
+    inputs:
+      research_mode:
+        description: Research mode
+        required: true
+        type: choice
+        options: [vehicle, competitor, general]
+      research_subject:
+        description: Vehicle, competitor, or keyword topic
+        required: true
+        type: string
+      market:
+        description: Target market
+        required: false
+        default: Global
+        type: string
+      seed_queries:
+        description: Optional seed queries, one per line
+        required: false
+        type: string
+      source_urls:
+        description: Optional public URLs for Jina Reader, one per line
+        required: false
+        type: string
+      locale:
+        description: Google locale, e.g. en-US
+        required: true
+        default: en-US
+        type: string
+      max_queries:
+        description: Maximum queries per Google source (1-100)
+        required: true
+        default: "50"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: keyword-intelligence-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build task input
+        env:
+          MODE: ${{ inputs.research_mode }}
+          SUBJECT: ${{ inputs.research_subject }}
+          MARKET: ${{ inputs.market }}
+          SEEDS: ${{ inputs.seed_queries }}
+          URLS: ${{ inputs.source_urls }}
+          LOCALE: ${{ inputs.locale }}
+          MAX_QUERIES: ${{ inputs.max_queries }}
+        run: |
+          python - <<'PY'
+          import json, os
+          def lines(value):
+              return [x.strip() for x in value.splitlines() if x.strip()]
+          data = {
+              "research_mode": os.environ["MODE"],
+              "research_subject": os.environ["SUBJECT"].strip(),
+              "market": os.environ["MARKET"].strip() or None,
+              "seed_queries": lines(os.environ["SEEDS"]),
+              "source_urls": lines(os.environ["URLS"]),
+              "locale": os.environ["LOCALE"].strip() or "en-US",
+              "max_queries": max(1, min(int(os.environ["MAX_QUERIES"]), 100))
+          }
+          if not data["seed_queries"]:
+              data["seed_queries"] = [data["research_subject"]]
+          with open("task-input.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False)
+          PY
+      - name: Run collectors
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_ACTOR_ID: ${{ secrets.APIFY_ACTOR_ID }}
+          APIFY_ACTOR_INPUT_JSON: ${{ secrets.APIFY_ACTOR_INPUT_JSON }}
+          APIFY_BUDGET_USD: "5"
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python execution/keyword-intelligence-runner/runner.py --input task-input.json --output output
+      - name: Upload research artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyword-intelligence-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30

@@ -389,3 +389,42 @@ A 才能标记 official_confirmed；B 标记 cross_source_verified；C 标记 si
 - JSON、CSV 等机器可读交付物必须遵循既定 schema 和字段结构，不得为了视觉呈现改动数据结构。
 - 面向用户的摘要、对比结果和研究报告优先表格化；表格之后再补充必要的解释、局限和结论。
 - 关键结论不得只出现在表格颜色、图标或视觉样式中，必须有明确文字或字段表达。
+
+
+## 2.5 执行引擎（V3.1.0 必须遵循）
+
+本仓库提供独立执行器：execution/keyword-intelligence-runner/runner.py，并通过 .github/workflows/keyword-intelligence.yml 在 GitHub Actions 中运行。正式研究优先使用 GitHub Actions 执行器采集，不再把当前 ChatGPT 会话能否访问 API 作为 API 执行条件。
+
+### 2.5.1 职责边界
+
+- Runner：真实调用 Google Autocomplete、可选 Google Programmable Search JSON API、Jina Reader、已审查的 Apify Actor；保存原始返回和 execution-manifest。
+- Skill：分析 Runner 产物，继续扩展研究、提取实体和适配参数、验证证据、分类评分，并生成符合 schemas 的最终交付。
+- Runner 的采集产物不是完整研究报告；不得把采集成功等同于 OEM/Aftermarket 研究完成。
+- Runner 没有成功调用的来源必须标记 skipped/failed/partial；不得由模型补写成 completed。
+
+### 2.5.2 GitHub Actions Secrets
+
+只允许在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置：
+- GOOGLE_API_KEY：Google Programmable Search JSON API Key。
+- GOOGLE_CSE_ID：Programmable Search Engine ID。
+- JINA_API_KEY：Jina Reader API Key，可选。
+- APIFY_API_TOKEN：Apify API Token。
+- APIFY_ACTOR_ID：经审查的 Actor ID。
+- APIFY_ACTOR_INPUT_JSON：符合该 Actor 输入 schema 的 JSON 模板。
+
+Secrets 只能作为 workflow 的环境变量注入，不得写入 task-input.json、代码、日志、URL 查询参数、artifact 或 Git。Google API Key 通过 x-goog-api-key 请求头传递。Actor ID 与 Actor 输入必须由真实配置提供，禁止猜测。
+
+### 2.5.3 Google 接口的真实含义
+
+- Google Autocomplete：调用 Google Firefox suggestion endpoint，保存真实返回的联想词、query seed、locale、rank、时间和来源 URL。它不是 Google Ads API，也不提供搜索量。
+- Google SERP：只有配置 GOOGLE_API_KEY 和 GOOGLE_CSE_ID 后，才调用 Google Programmable Search JSON API；未配置时必须标记 skipped。
+- Google 月搜索量、竞争程度、CPC：不得从 Autocomplete 或 SERP 推算。若要获取 Google Ads Keyword Planner 指标，必须另行配置 Google Ads API OAuth、developer token、customer ID 等必要参数后再开发专用连接器。
+- Apify SERP：仅在 Actor ID、Token 和符合 schema 的 Actor 输入模板齐全时执行；必须保存 Run ID、Dataset ID、实际条目数和可取得的费用信息。
+
+### 2.5.4 执行与验证
+
+- 从 GitHub Actions 手动运行 Keyword Intelligence Research workflow。
+- 运行结果以 execution-manifest.json 中的实际 source_status 为准。
+- 每次研究必须下载并读取 keyword-observations、Google SERP、Jina、Apify 原始产物，再开展语义分析。
+- Runner 输出与最终 research-output.json 的 schema 版本必须一致；如果 schema 校验失败，不得标记最终任务 completed。
+- GitHub Actions 失败、API 凭据缺失、Actor schema 错误或额度耗尽时，继续执行其他可用来源并如实报告。
