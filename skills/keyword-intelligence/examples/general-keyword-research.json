@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "skill_name": "Alibaba.com Keyword Intelligence",
+    "skill_version": "3.0.0",
+    "platform": "alibaba_international",
+    "research_mode": "general",
+    "research_subject": "forged wheels",
+    "market": null,
+    "seed_query": "forged wheels",
+    "generated_at": null,
+    "pipeline_status": "partial",
+    "warnings": [
+      "示例结构，不代表真实采集结果。"
+    ],
+    "source_status": {
+      "autocomplete": "skipped",
+      "jina": "skipped",
+      "apify": "skipped",
+      "csv": "skipped",
+      "oem_research": "not_applicable",
+      "aftermarket_research": "not_applicable"
+    }
+  },
+  "inputs_summary": {
+    "seed_terms": [
+      "forged wheels"
+    ]
+  },
+  "keywords": [],
+  "vehicle_intel": [],
+  "competitor_intel": [],
+  "fitments": [],
+  "rejected_keywords": [],
+  "csv_calibration": {
+    "status": "not_provided",
+    "date_range": null,
+    "records_matched": 0
+  },
+  "knowledge_base_updates": {
+    "created": [],
+    "linked": [],
+    "updated_evidence": [],
+    "conflicts": [],
+    "needs_review": [],
+    "persistence_status": "export_only"
+  }
+}
