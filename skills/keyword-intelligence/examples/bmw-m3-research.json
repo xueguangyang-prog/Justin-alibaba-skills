@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "skill_name": "Alibaba.com Keyword Intelligence",
+    "skill_version": "2.0.0",
+    "platform": "alibaba_international",
+    "market": "US",
+    "seed_query": "bmw m3 forged wheels",
+    "generated_at": null,
+    "pipeline_status": "partial",
+    "warnings": ["示例数据结构，不代表真实采集结果。所有示例指标和证据均为空。"]
+  },
+  "inputs_summary": {
+    "autocomplete_count": 0,
+    "competitor_urls_count": 0,
+    "jina_success_count": 0,
+    "apify_runs": [],
+    "csv_merged": false,
+    "csv_files": [],
+    "rejected_count": 0
+  },
+  "keywords": [
+    {
+      "keyword": "g80 m3 forged wheels",
+      "normalized_key": "g80 m3 forged wheels",
+      "tier": "insufficient_evidence",
+      "dimensions": {
+        "category": "forged wheels",
+        "vehicle_model": "BMW M3",
+        "chassis_code": "G80",
+        "size_spec": null,
+        "pcd": null,
+        "et_range": null,
+        "cb": null,
+        "finish": null
+      },
+      "competitor_mappings": [],
+      "sources": [{"channel": "user_input", "url": null, "raw_term": "bmw m3 forged wheels", "retrieved_at": null, "evidence_grade": null, "verification_status": "unverified"}],
+      "metrics": {"serp_hits": null, "impressions": null, "clicks": null, "ctr": null, "inquiries": null, "spend": null, "conversions": null},
+      "score": {"total": null, "intent": null, "relevance": null, "competitor_evidence": null, "parameter_completeness": null, "verification": null, "business_performance": null, "data_confidence": null, "evidence_count": 0, "csv_coverage": null, "missing_dimensions": ["external_research_not_run", "csv_not_provided"]},
+      "flags": {"keep_for_title": false, "risk_reason": "示例记录尚无外部证据，不能直接用于标题参数声明。", "verification_status": "unverified"}
+    }
+  ],
+  "competitor_intel": [],
+  "rejected_keywords": [],
+  "csv_calibration": {"status": "not_provided", "date_range": null, "records_matched": 0}
+}
