@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "keyword.schema.json",
+  "title": "Keyword Intelligence Record",
+  "type": "object",
+  "required": ["keyword", "normalized_key", "tier", "dimensions", "competitor_mappings", "sources", "metrics", "score", "flags"],
+  "properties": {
+    "keyword": {"type": "string", "minLength": 1},
+    "normalized_key": {"type": "string", "minLength": 1},
+    "tier": {"enum": ["high_intent", "long_tail_high_intent", "mid_intent", "discovery", "insufficient_evidence"]},
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "category": {"type": ["string", "null"]},
+        "vehicle_model": {"type": ["string", "null"]},
+        "chassis_code": {"type": ["string", "null"]},
+        "size_spec": {"type": ["string", "null"]},
+        "pcd": {"type": ["string", "null"]},
+        "et_range": {"type": ["string", "null"]},
+        "cb": {"type": ["string", "null"]},
+        "finish": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "competitor_mappings": {"type": "array", "items": {"type": "object"}},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["channel"],
+        "properties": {
+          "channel": {"enum": ["user_input", "google_autocomplete", "jina_reader", "apify_google_serp", "apify_alibaba", "alibaba_csv"]},
+          "url": {"type": ["string", "null"], "format": "uri"},
+          "raw_term": {"type": ["string", "null"]},
+          "retrieved_at": {"type": ["string", "null"]},
+          "evidence_grade": {"enum": ["A", "B", "C", "D", null]},
+          "verification_status": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "metrics": {"type": "object", "additionalProperties": {"type": ["number", "integer", "string", "null"]}},
+    "score": {
+      "type": "object",
+      "properties": {
+        "total": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "intent": {"type": ["number", "null"]},
+        "relevance": {"type": ["number", "null"]},
+        "competitor_evidence": {"type": ["number", "null"]},
+        "parameter_completeness": {"type": ["number", "null"]},
+        "verification": {"type": ["number", "null"]},
+        "business_performance": {"type": ["number", "null"]},
+        "data_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "csv_coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "missing_dimensions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "keep_for_title": {"type": "boolean"},
+        "risk_reason": {"type": ["string", "null"]},
+        "verification_status": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
