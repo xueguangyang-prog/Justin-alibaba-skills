@@ -1,81 +1,337 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/xueguangyang-prog/Justin-alibaba-skills/blob/main/skills/keyword-intelligence/schemas/keyword.schema.json",
+  "$id": "https://raw.githubusercontent.com/xueguangyang-prog/Justin-alibaba-skills/main/skills/keyword-intelligence/schemas/keyword.schema.json",
   "title": "Alibaba.com Keyword Intelligence Record V3",
   "type": "object",
-  "required": ["keyword", "normalized_key", "research_mode", "tier", "dimensions", "vehicle_mappings", "competitor_mappings", "fitment_mappings", "sources", "metrics", "score", "flags"],
+  "required": [
+    "keyword",
+    "normalized_key",
+    "research_mode",
+    "tier",
+    "dimensions",
+    "vehicle_mappings",
+    "competitor_mappings",
+    "fitment_mappings",
+    "sources",
+    "metrics",
+    "score",
+    "flags"
+  ],
   "properties": {
-    "keyword": {"type": "string", "minLength": 1},
-    "normalized_key": {"type": "string", "minLength": 1},
-    "research_mode": {"enum": ["vehicle", "competitor", "general"]},
-    "tier": {"enum": ["high_intent", "long_tail_high_intent", "mid_intent", "discovery", "insufficient_evidence"]},
+    "keyword": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "research_mode": {
+      "enum": [
+        "vehicle",
+        "competitor",
+        "general"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "high_intent",
+        "long_tail_high_intent",
+        "mid_intent",
+        "discovery",
+        "insufficient_evidence"
+      ]
+    },
     "dimensions": {
       "type": "object",
       "properties": {
-        "category": {"type": ["string", "null"]},
-        "vehicle_make": {"type": ["string", "null"]},
-        "vehicle_model": {"type": ["string", "null"]},
-        "chassis_code": {"type": ["string", "null"]},
-        "model_year": {"type": ["string", "null"]},
-        "market": {"type": ["string", "null"]},
-        "competitor_brand": {"type": ["string", "null"]},
-        "competitor_model": {"type": ["string", "null"]},
-        "size_spec": {"type": ["string", "null"]},
-        "pcd": {"type": ["string", "null"]},
-        "et_range": {"type": ["string", "null"]},
-        "cb": {"type": ["string", "null"]},
-        "finish": {"type": ["string", "null"]}
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_make": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chassis_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_year": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "competitor_brand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "competitor_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_spec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pcd": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "et_range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cb": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finish": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "additionalProperties": true
     },
-    "vehicle_mappings": {"type": "array", "items": {"type": "object"}},
-    "competitor_mappings": {"type": "array", "items": {"type": "object"}},
-    "fitment_mappings": {"type": "array", "items": {"type": "object"}},
+    "vehicle_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "competitor_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "fitment_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "sources": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["channel"],
+        "required": [
+          "channel"
+        ],
         "properties": {
-          "channel": {"enum": ["user_input", "google_autocomplete", "jina_reader", "apify_google_serp", "apify_alibaba", "alibaba_csv", "manufacturer_website", "oem_document", "retailer_listing", "community", "web_search"]},
-          "url": {"type": ["string", "null"], "format": "uri"},
-          "raw_term": {"type": ["string", "null"]},
-          "retrieved_at": {"type": ["string", "null"]},
-          "evidence_grade": {"enum": ["A", "B", "C", "D", null]},
-          "verification_status": {"type": ["string", "null"]},
-          "source_type": {"type": ["string", "null"]},
-          "evidence_excerpt": {"type": ["string", "null"]}
+          "channel": {
+            "enum": [
+              "user_input",
+              "google_autocomplete",
+              "jina_reader",
+              "apify_google_serp",
+              "apify_alibaba",
+              "alibaba_csv",
+              "manufacturer_website",
+              "oem_document",
+              "retailer_listing",
+              "community",
+              "web_search"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "raw_term": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_grade": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              null
+            ]
+          },
+          "verification_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_excerpt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         },
         "additionalProperties": true
       }
     },
-    "metrics": {"type": "object", "additionalProperties": {"type": ["number", "integer", "string", "null"]}},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "integer",
+          "string",
+          "null"
+        ]
+      }
+    },
     "score": {
       "type": "object",
       "properties": {
-        "total": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
-        "intent": {"type": ["number", "null"]},
-        "relevance": {"type": ["number", "null"]},
-        "competitor_evidence": {"type": ["number", "null"]},
-        "parameter_completeness": {"type": ["number", "null"]},
-        "verification": {"type": ["number", "null"]},
-        "business_performance": {"type": ["number", "null"]},
-        "data_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "evidence_count": {"type": "integer", "minimum": 0},
-        "csv_coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "missing_dimensions": {"type": "array", "items": {"type": "string"}},
-        "scoring_version": {"type": ["string", "null"]}
+        "total": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "intent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "relevance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "competitor_evidence": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "parameter_completeness": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "verification": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "business_performance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "data_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "csv_coverage": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "missing_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scoring_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "additionalProperties": true
     },
     "flags": {
       "type": "object",
       "properties": {
-        "keep_for_title": {"type": "boolean"},
-        "risk_reason": {"type": ["string", "null"]},
-        "title_usage_risk": {"type": ["string", "null"]},
-        "verification_status": {"type": "string"}
+        "keep_for_title": {
+          "type": "boolean"
+        },
+        "risk_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title_usage_risk": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_status": {
+          "type": "string"
+        }
       },
       "additionalProperties": true
     }
