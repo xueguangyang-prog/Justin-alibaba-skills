@@ -250,6 +250,10 @@ A 才能标记 official_confirmed；B 标记 cross_source_verified；C 标记 si
 
 标题 Skill 只能使用证据等级 A/B/C 中符合其验证规则的内容，并应遵循下游 Skill 的证据门槛；D 级和未验证参数不得写入标题。竞品型号词不得暗示正品、授权或官方关联。
 
+## 12. 失败降级与任务状态
+
+任何单一数据源失败均不得导致整个研究任务失败。最终报告区分 completed、partial、failed，并列出未执行步骤及原因。必须分别记录 autocomplete、jina、apify、csv、OEM research、aftermarket research 的状态；不适用的步骤标记 not_applicable，不得误报为 completed。
+
 ## 13. 结果呈现规范（Table-first）
 
 面向用户展示的研究结果和报告，默认优先使用 Markdown 表格，便于横向比较、筛选和快速核查。该规则适用于三种研究模式及最终研究报告。
@@ -282,7 +286,3 @@ A 才能标记 official_confirmed；B 标记 cross_source_verified；C 标记 si
 - JSON、CSV 等机器可读交付物必须遵循既定 schema 和字段结构，不得为了视觉呈现改动数据结构。
 - 面向用户的摘要、对比结果和研究报告优先表格化；表格之后再补充必要的解释、局限和结论。
 - 关键结论不得只出现在表格颜色、图标或视觉样式中，必须有明确文字或字段表达。
-
-## 12. 失败降级与任务状态
-
-任何单一数据源失败均不得导致整个研究任务失败。最终报告区分 completed、partial、failed，并列出未执行步骤及原因。必须分别记录 autocomplete、jina、apify、csv、OEM research、aftermarket research 的状态；不适用的步骤标记 not_applicable，不得误报为 completed。
