@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "skill_name": "Alibaba.com Keyword Intelligence",
+    "skill_version": "3.0.0",
+    "platform": "alibaba_international",
+    "research_mode": "competitor",
+    "research_subject": "APEX VS-5RS",
+    "market": "US",
+    "seed_query": "APEX VS-5RS forged wheels",
+    "generated_at": null,
+    "pipeline_status": "partial",
+    "warnings": [
+      "示例结构，不代表真实采集结果；竞品适配和热度均未验证。"
+    ],
+    "source_status": {
+      "autocomplete": "skipped",
+      "jina": "skipped",
+      "apify": "skipped",
+      "csv": "skipped",
+      "oem_research": "not_applicable",
+      "aftermarket_research": "skipped"
+    }
+  },
+  "inputs_summary": {
+    "competitor_brand": "APEX",
+    "competitor_model": "VS-5RS"
+  },
+  "keywords": [
+    {
+      "keyword": "vs-5rs style wheels",
+      "normalized_key": "vs-5rs style wheels",
+      "research_mode": "competitor",
+      "tier": "insufficient_evidence",
+      "dimensions": {
+        "category": "forged wheels",
+        "vehicle_make": null,
+        "vehicle_model": null,
+        "chassis_code": null,
+        "model_year": null,
+        "market": "US",
+        "competitor_brand": "APEX",
+        "competitor_model": "VS-5RS",
+        "size_spec": null,
+        "pcd": null,
+        "et_range": null,
+        "cb": null,
+        "finish": null
+      },
+      "vehicle_mappings": [],
+      "competitor_mappings": [
+        {
+          "competitor_entity_key": "APEX|VS-5RS",
+          "match_status": "candidate",
+          "title_usage_risk": "竞品商标/型号词，需审查标题表达"
+        }
+      ],
+      "fitment_mappings": [],
+      "sources": [
+        {
+          "channel": "user_input",
+          "url": null,
+          "raw_term": "APEX VS-5RS",
+          "retrieved_at": null,
+          "evidence_grade": null,
+          "verification_status": "unverified",
+          "source_type": "seed"
+        }
+      ],
+      "metrics": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "inquiries": null,
+        "spend": null,
+        "conversions": null
+      },
+      "score": {
+        "total": null,
+        "intent": null,
+        "relevance": null,
+        "competitor_evidence": null,
+        "parameter_completeness": null,
+        "verification": null,
+        "business_performance": null,
+        "data_confidence": null,
+        "evidence_count": 0,
+        "csv_coverage": null,
+        "missing_dimensions": [
+          "external_research_not_run",
+          "csv_not_provided"
+        ],
+        "scoring_version": "3.0.0"
+      },
+      "flags": {
+        "keep_for_title": false,
+        "risk_reason": "示例记录无外部证据。",
+        "title_usage_risk": "竞品商标/型号词，不得暗示正品或授权。",
+        "verification_status": "unverified"
+      }
+    }
+  ],
+  "vehicle_intel": [],
+  "competitor_intel": [
+    {
+      "competitor_entity_key": "APEX|VS-5RS",
+      "brand": "APEX",
+      "model": "VS-5RS",
+      "official_product_url": null,
+      "vehicle_mappings": [],
+      "vehicle_interest_score": null,
+      "score_components": {},
+      "sample_size": 0,
+      "unique_sources": 0,
+      "coverage_scope": null,
+      "limitations": [
+        "尚未执行研究"
+      ]
+    }
+  ],
+  "fitments": [],
+  "rejected_keywords": [],
+  "csv_calibration": {
+    "status": "not_provided",
+    "date_range": null,
+    "records_matched": 0
+  },
+  "knowledge_base_updates": {
+    "created": [],
+    "linked": [],
+    "updated_evidence": [],
+    "conflicts": [],
+    "needs_review": [],
+    "persistence_status": "export_only"
+  }
+}
