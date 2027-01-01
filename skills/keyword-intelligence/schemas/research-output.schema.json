@@ -1,28 +1,47 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "research-output.schema.json",
-  "title": "Alibaba Keyword Intelligence Research Output",
+  "$id": "https://github.com/xueguangyang-prog/Justin-alibaba-skills/blob/main/skills/keyword-intelligence/schemas/research-output.schema.json",
+  "title": "Alibaba.com Keyword Intelligence Research Output V3",
   "type": "object",
-  "required": ["meta", "inputs_summary", "keywords", "competitor_intel", "rejected_keywords", "csv_calibration"],
+  "required": ["meta", "inputs_summary", "keywords", "vehicle_intel", "competitor_intel", "fitments", "rejected_keywords", "csv_calibration", "knowledge_base_updates"],
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["skill_name", "skill_version", "platform", "seed_query", "pipeline_status", "warnings"],
+      "required": ["skill_name", "skill_version", "platform", "research_mode", "research_subject", "seed_query", "pipeline_status", "warnings"],
       "properties": {
         "skill_name": {"const": "Alibaba.com Keyword Intelligence"},
-        "skill_version": {"type": "string"},
+        "skill_version": {"const": "3.0.0"},
         "platform": {"const": "alibaba_international"},
+        "research_mode": {"enum": ["vehicle", "competitor", "general"]},
+        "research_subject": {"type": "string", "minLength": 1},
         "market": {"type": ["string", "null"]},
         "seed_query": {"type": "string"},
         "generated_at": {"type": ["string", "null"], "format": "date-time"},
         "pipeline_status": {"enum": ["completed", "partial", "failed"]},
-        "warnings": {"type": "array", "items": {"type": "string"}}
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "source_status": {
+          "type": "object",
+          "properties": {
+            "autocomplete": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]},
+            "jina": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]},
+            "apify": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]},
+            "csv": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]},
+            "oem_research": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]},
+            "aftermarket_research": {"enum": ["completed", "partial", "failed", "skipped", "not_applicable"]}
+          },
+          "additionalProperties": true
+        }
       },
       "additionalProperties": true
     },
     "inputs_summary": {"type": "object", "additionalProperties": true},
-    "keywords": {"type": "array", "items": {"$ref": "keyword.schema.json"}},
+    "keywords": {
+      "type": "array",
+      "items": {"$ref": "https://github.com/xueguangyang-prog/Justin-alibaba-skills/blob/main/skills/keyword-intelligence/schemas/keyword.schema.json"}
+    },
+    "vehicle_intel": {"type": "array", "items": {"type": "object"}},
     "competitor_intel": {"type": "array", "items": {"type": "object"}},
+    "fitments": {"type": "array", "items": {"type": "object"}},
     "rejected_keywords": {"type": "array", "items": {"type": "object"}},
     "csv_calibration": {
       "type": "object",
@@ -31,6 +50,19 @@
         "status": {"enum": ["merged", "not_provided", "unreadable", "partial", "no_matches"]},
         "date_range": {"type": ["string", "null"]},
         "records_matched": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "knowledge_base_updates": {
+      "type": "object",
+      "required": ["created", "linked", "updated_evidence", "conflicts", "needs_review", "persistence_status"],
+      "properties": {
+        "created": {"type": "array", "items": {"type": "object"}},
+        "linked": {"type": "array", "items": {"type": "object"}},
+        "updated_evidence": {"type": "array", "items": {"type": "object"}},
+        "conflicts": {"type": "array", "items": {"type": "object"}},
+        "needs_review": {"type": "array", "items": {"type": "object"}},
+        "persistence_status": {"enum": ["persisted", "export_only", "not_available"]}
       },
       "additionalProperties": true
     }
