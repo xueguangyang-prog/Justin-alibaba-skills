@@ -54,9 +54,9 @@ def google_cse(seeds,limit):
     if not key or not cx: return [],"skipped",["google_cse_credentials_missing"]
     rows,warnings,status=[],[],"completed"
     for seed in seeds[:limit]:
-        url="https://www.googleapis.com/customsearch/v1?"+urllib.parse.urlencode({"key":key,"cx":cx,"q":seed,"num":10})
+        url="https://www.googleapis.com/customsearch/v1?"+urllib.parse.urlencode({"cx":cx,"q":seed,"num":10})
         try:
-            data=request_json(url,timeout=25)
+            data=request_json(url,headers={"x-goog-api-key":key},timeout=25)
             for item in data.get("items",[]):
                 rows.append({"query":seed,"title":item.get("title"),"snippet":item.get("snippet"),"url":item.get("link"),
                     "source_type":"observed_serp","channel":"google_custom_search","retrieved_at":utc_now()})
