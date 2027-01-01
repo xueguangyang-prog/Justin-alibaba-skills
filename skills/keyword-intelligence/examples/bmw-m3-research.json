@@ -1,46 +1,138 @@
 {
   "meta": {
     "skill_name": "Alibaba.com Keyword Intelligence",
-    "skill_version": "2.0.0",
+    "skill_version": "3.0.0",
     "platform": "alibaba_international",
+    "research_mode": "vehicle",
+    "research_subject": "BMW M3 (all generations)",
     "market": "US",
-    "seed_query": "bmw m3 forged wheels",
+    "seed_query": "BMW M3 forged wheels",
     "generated_at": null,
     "pipeline_status": "partial",
-    "warnings": ["示例数据结构，不代表真实采集结果。所有示例指标和证据均为空。"]
+    "warnings": [
+      "示例结构，不代表真实采集结果；参数和指标未采集。"
+    ],
+    "source_status": {
+      "autocomplete": "skipped",
+      "jina": "skipped",
+      "apify": "skipped",
+      "csv": "skipped",
+      "oem_research": "skipped",
+      "aftermarket_research": "skipped"
+    }
   },
   "inputs_summary": {
-    "autocomplete_count": 0,
-    "competitor_urls_count": 0,
-    "jina_success_count": 0,
-    "apify_runs": [],
-    "csv_merged": false,
-    "csv_files": [],
-    "rejected_count": 0
+    "vehicle_generations": [
+      "E30",
+      "E36",
+      "E46",
+      "E90/E92",
+      "F80",
+      "G80"
+    ],
+    "note": "代号仅作研究范围示例；年款与适配关系需逐项核验。"
   },
   "keywords": [
     {
       "keyword": "g80 m3 forged wheels",
       "normalized_key": "g80 m3 forged wheels",
+      "research_mode": "vehicle",
       "tier": "insufficient_evidence",
       "dimensions": {
         "category": "forged wheels",
-        "vehicle_model": "BMW M3",
+        "vehicle_make": "BMW",
+        "vehicle_model": "M3",
         "chassis_code": "G80",
+        "model_year": null,
+        "market": "US",
+        "competitor_brand": null,
+        "competitor_model": null,
         "size_spec": null,
         "pcd": null,
         "et_range": null,
         "cb": null,
         "finish": null
       },
+      "vehicle_mappings": [
+        {
+          "vehicle_entity_key": "BMW|M3|G80",
+          "match_status": "candidate"
+        }
+      ],
       "competitor_mappings": [],
-      "sources": [{"channel": "user_input", "url": null, "raw_term": "bmw m3 forged wheels", "retrieved_at": null, "evidence_grade": null, "verification_status": "unverified"}],
-      "metrics": {"serp_hits": null, "impressions": null, "clicks": null, "ctr": null, "inquiries": null, "spend": null, "conversions": null},
-      "score": {"total": null, "intent": null, "relevance": null, "competitor_evidence": null, "parameter_completeness": null, "verification": null, "business_performance": null, "data_confidence": null, "evidence_count": 0, "csv_coverage": null, "missing_dimensions": ["external_research_not_run", "csv_not_provided"]},
-      "flags": {"keep_for_title": false, "risk_reason": "示例记录尚无外部证据，不能直接用于标题参数声明。", "verification_status": "unverified"}
+      "fitment_mappings": [],
+      "sources": [
+        {
+          "channel": "user_input",
+          "url": null,
+          "raw_term": "BMW M3 forged wheels",
+          "retrieved_at": null,
+          "evidence_grade": null,
+          "verification_status": "unverified",
+          "source_type": "seed"
+        }
+      ],
+      "metrics": {
+        "impressions": null,
+        "clicks": null,
+        "ctr": null,
+        "inquiries": null,
+        "spend": null,
+        "conversions": null
+      },
+      "score": {
+        "total": null,
+        "intent": null,
+        "relevance": null,
+        "competitor_evidence": null,
+        "parameter_completeness": null,
+        "verification": null,
+        "business_performance": null,
+        "data_confidence": null,
+        "evidence_count": 0,
+        "csv_coverage": null,
+        "missing_dimensions": [
+          "external_research_not_run",
+          "csv_not_provided"
+        ],
+        "scoring_version": "3.0.0"
+      },
+      "flags": {
+        "keep_for_title": false,
+        "risk_reason": "尚无外部证据，不得用于标题参数声明。",
+        "title_usage_risk": null,
+        "verification_status": "unverified"
+      }
+    }
+  ],
+  "vehicle_intel": [
+    {
+      "vehicle_entity_key": "BMW|M3|G80",
+      "make": "BMW",
+      "model": "M3",
+      "chassis_code": "G80",
+      "model_year_start": null,
+      "model_year_end": null,
+      "market": "US",
+      "oem_fitments": [],
+      "aftermarket_fitments": [],
+      "generation_status": "unverified"
     }
   ],
   "competitor_intel": [],
+  "fitments": [],
   "rejected_keywords": [],
-  "csv_calibration": {"status": "not_provided", "date_range": null, "records_matched": 0}
+  "csv_calibration": {
+    "status": "not_provided",
+    "date_range": null,
+    "records_matched": 0
+  },
+  "knowledge_base_updates": {
+    "created": [],
+    "linked": [],
+    "updated_evidence": [],
+    "conflicts": [],
+    "needs_review": [],
+    "persistence_status": "export_only"
+  }
 }
