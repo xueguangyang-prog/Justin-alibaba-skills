@@ -37,7 +37,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: keyword-intelligence-\${{ github.run_id }}
+  group: keyword-intelligence-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   research:
@@ -50,13 +50,13 @@ jobs:
           python-version: "3.12"
       - name: Build task input
         env:
-          MODE: \${{ inputs.research_mode }}
-          SUBJECT: \${{ inputs.research_subject }}
-          MARKET: \${{ inputs.market }}
-          SEEDS: \${{ inputs.seed_queries }}
-          URLS: \${{ inputs.source_urls }}
-          LOCALE: \${{ inputs.locale }}
-          MAX_QUERIES: \${{ inputs.max_queries }}
+          MODE: ${{ inputs.research_mode }}
+          SUBJECT: ${{ inputs.research_subject }}
+          MARKET: ${{ inputs.market }}
+          SEEDS: ${{ inputs.seed_queries }}
+          URLS: ${{ inputs.source_urls }}
+          LOCALE: ${{ inputs.locale }}
+          MAX_QUERIES: ${{ inputs.max_queries }}
         run: |
           python - <<'PY'
           import json, os
@@ -78,18 +78,18 @@ jobs:
           PY
       - name: Run collectors
         env:
-          GOOGLE_API_KEY: \${{ secrets.GOOGLE_API_KEY }}
-          GOOGLE_CSE_ID: \${{ secrets.GOOGLE_CSE_ID }}
-          APIFY_API_TOKEN: \${{ secrets.APIFY_API_TOKEN }}
-          APIFY_ACTOR_ID: \${{ secrets.APIFY_ACTOR_ID }}
-          APIFY_ACTOR_INPUT_JSON: \${{ secrets.APIFY_ACTOR_INPUT_JSON }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_ACTOR_ID: ${{ secrets.APIFY_ACTOR_ID }}
+          APIFY_ACTOR_INPUT_JSON: ${{ secrets.APIFY_ACTOR_INPUT_JSON }}
           APIFY_BUDGET_USD: "5"
-          JINA_API_KEY: \${{ secrets.JINA_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python execution/keyword-intelligence-runner/runner.py --input task-input.json --output output
       - name: Upload research artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: keyword-intelligence-\${{ github.run_number }}
+          name: keyword-intelligence-${{ github.run_number }}
           path: output/
           if-no-files-found: error
           retention-days: 30
