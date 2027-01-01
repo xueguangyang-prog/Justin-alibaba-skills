@@ -16,8 +16,21 @@ def safe_error(exc):
     return type(exc).__name__
 
 def request_bytes(url, method="GET", headers=None, body=None, timeout=30):
-    req = urllib.request.Request(url, data=body, headers={"User-Agent":USER_AGENT, **(headers or {})}, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as response: return response.read()
+    attempts = 3 if method.upper() in {"GET", "HEAD"} else 1
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, data=body, headers={"User-Agent":USER_AGENT, **(headers or {})}, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            if attempt + 1 >= attempts or exc.code not in {429, 500, 502, 503, 504}:
+                raise
+            time.sleep(min(2 ** attempt, 8))
+        except urllib.error.URLError:
+            if attempt + 1 >= attempts:
+                raise
+            time.sleep(min(2 ** attempt, 8))
+    raise RuntimeError("request retries exhausted")
 
 def request_json(url, method="GET", headers=None, payload=None, timeout=30):
     body = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -40,6 +53,7 @@ def unique(values):
 def google_autocomplete(seeds,hl,gl,limit):
     rows,warnings,status=[],[],"completed"
     for seed in seeds[:limit]:
+        time.sleep(0.35)
         url="https://suggestqueries.google.com/complete/search?"+urllib.parse.urlencode({"client":"firefox","hl":hl,"gl":gl,"q":seed})
         try:
             for rank,term in enumerate(parse_google_suggest(request_json(url,timeout=20)),1):
@@ -54,6 +68,7 @@ def google_cse(seeds,limit):
     if not key or not cx: return [],"skipped",["google_cse_credentials_missing"]
     rows,warnings,status=[],[],"completed"
     for seed in seeds[:limit]:
+        time.sleep(0.35)
         url="https://www.googleapis.com/customsearch/v1?"+urllib.parse.urlencode({"cx":cx,"q":seed,"num":10})
         try:
             data=request_json(url,headers={"x-goog-api-key":key},timeout=25)
