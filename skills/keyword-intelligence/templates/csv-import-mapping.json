@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "aliases": {
+    "keyword": ["搜索词", "关键词", "关键词文本", "Search Term", "Keyword"],
+    "impressions": ["曝光量", "展现量", "Impressions"],
+    "clicks": ["点击量", "点击次数", "Clicks"],
+    "ctr": ["点击率", "CTR"],
+    "inquiries": ["询盘数", "询盘量", "Inquiries"],
+    "spend": ["花费", "消耗", "费用", "Spend", "Cost"],
+    "conversions": ["转化数", "转化量", "Conversions"],
+    "date_range": ["统计周期", "日期范围", "Date Range", "Period"],
+    "market": ["国家", "市场", "Country", "Market"],
+    "product_id": ["商品ID", "产品ID", "Product ID", "Item ID"]
+  },
+  "unknown_columns_policy": "preserve_as_unmapped_columns",
+  "missing_values_policy": "null_not_zero"
+}
